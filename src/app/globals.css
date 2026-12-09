@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-marca-50: #effaf8;
+  --color-marca-100: #d7f2ed;
+  --color-marca-600: #0f766e;
+  --color-marca-700: #0b5f59;
+  --color-marca-800: #0a4b47;
+  --color-tinta: #1c2430;
+  --color-suave: #5b6675;
+  --color-linha: #e3e7ec;
+  --color-fundo: #f7f8fa;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+}
+
+.campo {
+  @apply w-full rounded-lg border border-linha bg-white px-3 py-2.5 text-base outline-none transition focus:border-marca-600 focus:ring-2 focus:ring-marca-100;
+}
+
+.rotulo {
+  @apply mb-1 block text-sm font-medium text-tinta;
+}
+
+.botao {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-marca-600 px-4 py-2.5 text-base font-semibold text-white transition hover:bg-marca-700 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.botao-secundario {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-linha bg-white px-4 py-2.5 text-base font-medium text-tinta transition hover:border-marca-600 hover:text-marca-700 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.cartao {
+  @apply rounded-xl border border-linha bg-white;
+}
+
+.mensagem-erro {
+  @apply rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800;
+}
+
+.mensagem-ok {
+  @apply rounded-lg border border-marca-100 bg-marca-50 px-3 py-2 text-sm text-marca-800;
 }

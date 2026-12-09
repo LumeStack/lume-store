@@ -23,6 +23,7 @@ export default defineConfig({
   webServer: useLocalServer
     ? {
         command: `npm run build && npm run start -- -p ${port}`,
+        env: { LIMITE_FRETE_POR_MINUTO: "100000", LIMITE_CONTA_POR_MINUTO: "100000" },
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,
