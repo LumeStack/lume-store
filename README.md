@@ -34,3 +34,4 @@ BASE_URL=https://endereco-da-loja npm test
 
 - [docs/DEPLOY.md](docs/DEPLOY.md): passo a passo para publicar na Vercel com Redis.
 - [docs/OPERACAO.md](docs/OPERACAO.md): limpeza semanal e manual, ajustes, limites e o que fazer se algo der errado.
+- [docs/CREDITOS-FOTOS.md](docs/CREDITOS-FOTOS.md): origem e fotógrafos das fotos dos produtos (Pexels).

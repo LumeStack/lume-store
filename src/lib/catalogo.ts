@@ -39,7 +39,7 @@ export const PRODUTOS: readonly Produto[] = [
   { id: "p16", slug: "manta-trico", nome: "Manta de Sofá em Tricô", categoria: "casa", precoCentavos: 16990, estoque: 6, pesoGramas: 1100, descricao: "Manta 1,20 x 1,60 m em tricô grosso, macia e pesadinha." },
   { id: "p17", slug: "vela-aromatica-lavanda", nome: "Vela Aromática de Lavanda", categoria: "casa", precoCentavos: 4490, estoque: 18, pesoGramas: 300, descricao: "Vela em pote de vidro com cerca de 30 horas de queima." },
   { id: "p18", slug: "kit-toalhas-banho", nome: "Kit 2 Toalhas de Banho", categoria: "casa", precoCentavos: 11990, estoque: 8, pesoGramas: 1500, descricao: "Duas toalhas de banho felpudas, 100% algodão." },
-].map((p) => ({ ...p, categoria: p.categoria as Categoria, imagem: null }));
+].map((p) => ({ ...p, categoria: p.categoria as Categoria, imagem: `/produtos/${p.slug}.jpg` }));
 
 export function buscarProdutoPorId(id: string): Produto | undefined {
   return PRODUTOS.find((p) => p.id === id);
