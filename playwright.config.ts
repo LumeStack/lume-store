@@ -16,14 +16,20 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   projects: [
-    { name: "api", testMatch: /api\/.*\.spec\.ts/ },
+    { name: "api", testMatch: /api\/.*\.spec\.ts/, testIgnore: /admin\.spec\.ts/ },
     { name: "desktop", testMatch: /e2e\/.*\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
     { name: "celular", testMatch: /e2e\/.*\.spec\.ts/, use: { ...devices["Pixel 7"] } },
+    // Apaga os dados da loja; por isso roda depois de todos os outros.
+    { name: "limpeza", testMatch: /admin\.spec\.ts/, dependencies: ["api", "desktop", "celular"] },
   ],
   webServer: useLocalServer
     ? {
         command: `npm run build && npm run start -- -p ${port}`,
-        env: { LIMITE_FRETE_POR_MINUTO: "100000", LIMITE_CONTA_POR_MINUTO: "100000" },
+        env: {
+          LIMITE_FRETE_POR_MINUTO: "100000",
+          LIMITE_CONTA_POR_MINUTO: "100000",
+          CRON_SECRET: "segredo-de-teste-com-mais-de-16",
+        },
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,

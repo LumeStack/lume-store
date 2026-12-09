@@ -29,3 +29,8 @@ Para rodar contra a loja publicada:
 ```bash
 BASE_URL=https://endereco-da-loja npm test
 ```
+
+## Publicar e operar
+
+- [docs/DEPLOY.md](docs/DEPLOY.md): passo a passo para publicar na Vercel com Redis.
+- [docs/OPERACAO.md](docs/OPERACAO.md): limpeza semanal e manual, ajustes, limites e o que fazer se algo der errado.
