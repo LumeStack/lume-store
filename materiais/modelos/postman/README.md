@@ -14,9 +14,10 @@ Dois arquivos:
 
 ## Como usar
 
-1. Na barra da esquerda, abra a coleção **Lume Store · API de frete**.
+1. Na barra da esquerda, abra a coleção **Lume Store - Frete**.
 2. Clique em uma requisição e depois em **Send**.
 3. Embaixo, abra a aba **Test Results**: verde é verificação que passou, vermelho é verificação que falhou.
+4. Quer ver o que cada verificação confere? Na requisição, abra a aba **Scripts** → **Post-response**. Você não precisa mexer ali.
 
 Para rodar tudo de uma vez: clique nos três pontinhos da coleção → **Run collection** → **Run**.
 

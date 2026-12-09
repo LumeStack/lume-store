@@ -8,7 +8,7 @@ Publicar o portfólio num link público, testar como ele abre no celular e escre
 
 1. **Publicar (1 min).** Ao vivo: **Share** → **Publish** → **Publish**. Copiar o link.
 2. **Teste de QA no próprio portfólio (2 min).** "Você é QA. Testa o seu portfólio como testou a loja." Abrir o link numa janela anônima (para ver como quem não tem login vê) e no celular. Checklist: abre sem pedir login? As subpáginas abrem? A planilha abre? Os prints dá para ler?
-3. **O texto de apresentação (3 min).** Ler o "Sobre mim" do exemplo e desmontar: de onde vem → por que QA → o que já sabe fazer. "Sua carreira anterior não é algo a esconder. Atendimento, saúde, vendas: todo mundo ali já investigou problema de cliente. Conta isso."
+3. **O texto de apresentação (3 min).** Ler a seção "Apresentação" do exemplo e desmontar: de onde vem → por que QA → o que já sabe fazer. "Sua carreira anterior não é algo a esconder. Atendimento, saúde, vendas: todo mundo ali já investigou problema de cliente. Conta isso."
 4. **Fechamento (1 min).** "Manda o link para uma pessoa de confiança abrir no celular dela. Se ela conseguir entender o que você fez em 1 minuto, está pronto."
 
 ## Passo a passo
@@ -25,7 +25,7 @@ Publicar o portfólio num link público, testar como ele abre no celular e escre
    - [ ] Os prints estão legíveis.
    - [ ] O link da planilha abre.
 7. Corrija o que não passou.
-8. Reescreva o **Sobre mim** com 3 a 5 linhas: de onde você vem, por que QA e o que já sabe fazer. Use o exemplo como referência, não como texto para copiar.
+8. Escreva o texto da seção **Apresentação** com 3 a 5 linhas, acima da tabela: de onde você vem, por que QA e o que já sabe fazer. Use o exemplo como referência, não como texto para copiar.
 
 ## Entrega do dia
 

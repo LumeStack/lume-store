@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Lume Store · API de frete",
-    "description": "Coleção da Experiência QA. Cada requisição já vem com verificações prontas (aba Tests / Scripts → Post-response).\n\nComo usar:\n1. Importe esta coleção e o arquivo de ambiente.\n2. Selecione o ambiente \"Lume Store\" no canto superior direito.\n3. Clique em uma requisição e em Send. Veja o resultado das verificações na aba \"Test Results\".\n\nDocumentação da API: https://lume-store-fawn.vercel.app/api-docs",
+    "name": "Lume Store - Frete",
+    "description": "Coleção da Experiência QA. Cada requisição já vem com verificações prontas (na requisição, aba Scripts > Post-response).\n\nComo usar:\n1. Importe esta coleção e o arquivo de ambiente.\n2. Selecione o ambiente \"Lume Store\" no canto superior direito.\n3. Clique em uma requisição e em Send. Veja o resultado das verificações na aba \"Test Results\".\n\nDocumentação da API: https://lume-store-fawn.vercel.app/api-docs",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -9,7 +9,7 @@
       "name": "1. Casos que devem funcionar",
       "item": [
         {
-          "name": "CEP válido sem hífen",
+          "name": "Frete - CEP válido",
           "event": [
             {
               "listen": "test",
@@ -20,26 +20,10 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "pm.test(\"Resposta é JSON\", function () {",
-                  "    pm.response.to.be.json;",
-                  "});",
-                  "",
-                  "pm.test(\"Resposta tem cep, valor, prazoDiasUteis e transportadora\", function () {",
+                  "pm.test(\"Resposta tem valor e prazo\", function () {",
                   "    const r = pm.response.json();",
-                  "    pm.expect(r.cep).to.be.a(\"string\").and.to.have.lengthOf(8);",
                   "    pm.expect(r.valor).to.be.a(\"number\").and.to.be.above(0);",
                   "    pm.expect(r.prazoDiasUteis).to.be.a(\"number\").and.to.be.above(0);",
-                  "    pm.expect(r.transportadora).to.be.a(\"string\").and.not.be.empty;",
-                  "});",
-                  "",
-                  "pm.test(\"Responde em menos de 2 segundos\", function () {",
-                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
-                  "});",
-                  "",
-                  "pm.test(\"Valor é R$ 15,90 e prazo é 3 dias úteis\", function () {",
-                  "    const r = pm.response.json();",
-                  "    pm.expect(r.valor).to.eql(15.9);",
-                  "    pm.expect(r.prazoDiasUteis).to.eql(3);",
                   "});"
                 ]
               }
@@ -76,7 +60,7 @@
           }
         },
         {
-          "name": "CEP válido com hífen",
+          "name": "Frete - CEP válido com hífen",
           "event": [
             {
               "listen": "test",
@@ -87,6 +71,10 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
+                  "pm.test(\"Resposta é JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
                   "pm.test(\"Resposta tem cep, valor, prazoDiasUteis e transportadora\", function () {",
                   "    const r = pm.response.json();",
                   "    pm.expect(r.cep).to.be.a(\"string\").and.to.have.lengthOf(8);",
@@ -95,8 +83,22 @@
                   "    pm.expect(r.transportadora).to.be.a(\"string\").and.not.be.empty;",
                   "});",
                   "",
+                  "pm.test(\"Responde em menos de 2 segundos\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
                   "pm.test(\"CEP volta sem hífen\", function () {",
                   "    pm.expect(pm.response.json().cep).to.eql(\"01310100\");",
+                  "});",
+                  "",
+                  "pm.test(\"Valor é R$ 15,90 e prazo é 3 dias úteis\", function () {",
+                  "    const r = pm.response.json();",
+                  "    pm.expect(r.valor).to.eql(15.9);",
+                  "    pm.expect(r.prazoDiasUteis).to.eql(3);",
+                  "});",
+                  "",
+                  "pm.test(\"Transportadora é Lume Log\", function () {",
+                  "    pm.expect(pm.response.json().transportadora).to.eql(\"Lume Log\");",
                   "});"
                 ]
               }
@@ -133,7 +135,7 @@
           }
         },
         {
-          "name": "Peso maior aumenta o frete",
+          "name": "Frete - Peso maior aumenta o valor",
           "event": [
             {
               "listen": "test",
@@ -195,7 +197,7 @@
       "name": "2. Casos que devem ser recusados",
       "item": [
         {
-          "name": "CEP com letras",
+          "name": "Frete - CEP inválido",
           "event": [
             {
               "listen": "test",
@@ -204,10 +206,6 @@
                 "exec": [
                   "pm.test(\"Status é 400\", function () {",
                   "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Resposta é JSON\", function () {",
-                  "    pm.response.to.be.json;",
                   "});",
                   "",
                   "pm.test(\"Mensagem de erro é \\\"CEP inválido\\\"\", function () {",
@@ -244,11 +242,11 @@
                 "frete"
               ]
             },
-            "description": "A API deve recusar CEP com letras."
+            "description": "CEP com letras. A API deve recusar."
           }
         },
         {
-          "name": "CEP com 7 números",
+          "name": "Frete - CEP com 7 números",
           "event": [
             {
               "listen": "test",
@@ -257,6 +255,10 @@
                 "exec": [
                   "pm.test(\"Status é 400\", function () {",
                   "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Resposta é JSON\", function () {",
+                  "    pm.response.to.be.json;",
                   "});",
                   "",
                   "pm.test(\"Mensagem de erro é \\\"CEP inválido\\\"\", function () {",
@@ -297,7 +299,7 @@
           }
         },
         {
-          "name": "CEP vazio",
+          "name": "Frete - CEP vazio",
           "event": [
             {
               "listen": "test",
@@ -346,7 +348,7 @@
           }
         },
         {
-          "name": "Sem peso",
+          "name": "Frete - Sem peso",
           "event": [
             {
               "listen": "test",
@@ -395,7 +397,7 @@
           }
         },
         {
-          "name": "Peso zero",
+          "name": "Frete - Peso zero",
           "event": [
             {
               "listen": "test",
@@ -444,7 +446,7 @@
           }
         },
         {
-          "name": "Peso acima de 30 kg",
+          "name": "Frete - Peso acima de 30 kg",
           "event": [
             {
               "listen": "test",

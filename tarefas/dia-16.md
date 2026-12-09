@@ -21,8 +21,8 @@ Chamar a API de frete pelo Postman, sem a tela da loja, com um CEP válido e um 
 ## Passo a passo
 
 1. Baixe o Postman em https://www.postman.com/downloads/ e crie uma conta gratuita (ou use a versão web, em https://web.postman.co).
-2. Clique em **New** → **Collection**. Dê o nome `Frete Lume Store`.
-3. Dentro da coleção, clique em **Add a request** (ou nos três pontinhos → **Add request**). Nome: `CEP válido`.
+2. Clique em **New** → **Collection**. Dê o nome `Lume Store - Frete`.
+3. Dentro da coleção, clique em **Add a request** (ou nos três pontinhos → **Add request**). Nome: `Frete - CEP válido`.
 4. Ao lado do endereço, troque **GET** por **POST**.
 5. No endereço, cole: `https://lume-store-fawn.vercel.app/api/frete`
 6. Clique na aba **Body** → marque **raw** → no menu do lado, escolha **JSON**.
@@ -32,13 +32,13 @@ Chamar a API de frete pelo Postman, sem a tela da loja, com um CEP válido e um 
    ```
 8. Clique em **Send**. Veja embaixo o **Status** e a resposta. Clique em **Save**.
 9. Crie mais duas requisições do mesmo jeito (dica: botão direito na requisição → **Duplicate**):
-   - `CEP inválido`, com `"cep": "abcdefgh"`;
-   - `Sem peso`, com só `{ "cep": "01310100" }`.
+   - `Frete - CEP inválido`, com `"cep": "abcdefgh"`;
+   - `Frete - Sem peso`, com só `{ "cep": "01310100" }`.
 10. Envie cada uma e salve. Tire print de uma delas mostrando o status e a resposta.
 
 ## Entrega do dia
 
-**Coleção com 3 requisições** salvas: CEP válido, CEP inválido e sem peso.
+**Coleção `Lume Store - Frete` com 3 requisições** salvas: Frete - CEP válido, Frete - CEP inválido e Frete - Sem peso.
 
 ## Se travar
 

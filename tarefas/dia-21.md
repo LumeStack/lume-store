@@ -23,15 +23,16 @@ Conferir todas as entregas, ensaiar a explicação de um defeito em 2 minutos e 
 
 1. Abra o seu portfólio pelo link público e confira o checklist:
    - [ ] Abre sem login, no computador e no celular.
+   - [ ] As 5 seções, nesta ordem: **Apresentação, Defeitos, Plano de teste, Casos de teste, Testes de API**.
    - [ ] **1 plano de teste** (subpágina).
    - [ ] **Cerca de 20 casos de teste**, com resultado e status.
    - [ ] **5 registros de defeito**, com as 4 partes, print, gravidade e prioridade.
    - [ ] **1 coleção de testes de API** (print e arquivo exportado).
-   - [ ] Texto de apresentação no topo.
+   - [ ] Texto da **Apresentação** no topo.
    - [ ] Link do portfólio no currículo e no LinkedIn.
 2. Escolha um defeito para o ensaio. Escreva 6 frases, uma para cada ponto do roteiro (testando, fiz, esperava, aconteceu, por que importa, aprendi).
 3. Grave um áudio ou vídeo de **até 2 minutos** explicando o defeito em voz alta (o gravador do celular serve). Ouça e grave de novo se passar do tempo.
-4. Envie as entregas no formulário: [LINK DO FORMULÁRIO DE ENTREGA]. Você vai precisar do link do portfólio e da gravação do ensaio.
+4. Envie as entregas no formulário: [LINK DO FORMULÁRIO DE ENTREGA]. Tenha em mãos: o link público do portfólio, o link do seu LinkedIn, o currículo em PDF, a gravação do ensaio e os seus números (casos escritos, casos executados e defeitos registrados).
 5. Se ainda não publicou, publique o post de lançamento no LinkedIn.
 6. Conheça a Formação Profissão QA: [LINK].
 

@@ -1,68 +1,84 @@
 # Modelo de portfólio (Notion)
 
-> **Como montar:** crie uma página nova no Notion, copie tudo a partir da linha "Seu nome · QA" e cole. O Notion transforma os títulos e as tabelas sozinho. Depois troque os textos entre colchetes e apague esta caixa.
+> **Como montar:** crie uma página nova no Notion, copie tudo a partir da linha "# [Seu nome] · QA" e cole. O Notion transforma os títulos, as listas e as tabelas sozinho. Depois troque os textos entre colchetes e apague esta caixa.
+>
+> **As 5 seções:** Apresentação, Defeitos, Plano de teste, Casos de teste e Testes de API. Mantenha os nomes e a ordem: é assim que quem avalia procura.
 >
 > **Como publicar:** no canto superior direito da página, clique em **Share** → aba **Publish** → **Publish**. Copie o link: é ele que vai no currículo e no LinkedIn.
 >
-> **Dica:** cada item do "Projeto" pode virar uma subpágina (digite `/page` no Notion). Coloque nela o arquivo completo: o plano, a planilha, os registros.
+> **Dica:** quando uma seção ficar grande, transforme o conteúdo em subpágina (digite `/page` no Notion) e deixe na página principal só o resumo e o link.
 
 ---
 
 # [Seu nome] · QA
 
-[Uma frase sobre você. Ex.: "Analista de testes em formação, vindo de 6 anos de atendimento ao cliente."]
-
 📧 [seu e-mail] · 🔗 [link do seu LinkedIn]
 
-## Sobre mim
+## Apresentação
 
 [3 a 5 linhas. De onde você vem, por que escolheu QA e o que da sua experiência anterior ajuda a testar bem. Não peça desculpas por estar começando: conte o que você já sabe fazer.]
 
-## O que eu sei fazer
+**Projeto:** teste completo da Lume Store, loja de treino da LumeStack (https://lume-store-fawn.vercel.app) · [mês/ano]
 
-- [Habilidade 1, ex.: Escrever plano de teste]
-- [Habilidade 2]
-- [Habilidade 3]
-- [Habilidade 4]
-- [Ferramenta 1, ex.: Postman]
-- [Ferramenta 2]
-
-## Projeto: teste completo de uma loja online
-
-**Loja testada:** Lume Store, loja de treino da LumeStack (https://lume-store-fawn.vercel.app)
-**Período:** [mês/ano]
-**Meu papel:** [ex.: planejei, escrevi os casos, executei e registrei os defeitos sozinha]
-
-### O que eu fiz
-
-| Etapa | Entrega |
+| O que eu fiz | Números |
 |---|---|
-| Planejamento | [link para o plano de teste] |
-| Casos de teste | [link para a planilha] · [nº] casos escritos |
-| Execução | [nº] casos executados · [nº] passaram · [nº] falharam |
-| Defeitos | [nº] defeitos registrados · [link para os registros] |
-| API | [nº] requisições testadas no Postman · [link para o print ou coleção] |
-| Celular | [o que você testou no celular] |
+| Plano de teste | 1 plano |
+| Casos de teste | [nº] escritos · [nº] passaram · [nº] falharam |
+| Defeitos | [nº] registrados |
+| Testes de API | [nº] requisições no Postman com verificações automáticas |
 
-### Um defeito que eu encontrei
+**Ferramentas:** [ex.: Google Planilhas · Postman · DevTools do Chrome · Notion]
 
-**[Título do seu melhor registro]**
+## Defeitos
 
-- **Passos:** [resuma em 1 ou 2 linhas]
-- **Esperado:** [...]
-- **Real:** [...]
+[Uma frase sobre como você encontrou os defeitos. Ex.: "Encontrei 5 defeitos testando fora do caminho feliz."]
+
+### Defeito em destaque: [título do seu melhor registro]
+
+- **Passos para reproduzir:** [resuma em 1 ou 2 linhas]
+- **Resultado esperado:** [...]
+- **Resultado real:** [...]
 - **Gravidade / prioridade:** [...] / [...]
 - [Print]
 
-### O que eu aprendi
+| Nº | Título | Gravidade | Prioridade |
+|---|---|---|---|
+| 1 | [título] | [...] | [...] |
+| 2 | [título] | [...] | [...] |
+| 3 | [título] | [...] | [...] |
+| 4 | [título] | [...] | [...] |
+| 5 | [título] | [...] | [...] |
 
-[3 a 5 linhas. O que foi mais difícil? O que você faria diferente? Isso mostra maturidade para quem contrata.]
+[Link da subpágina com os 5 registros completos, com prints]
 
-## Ferramentas
+## Plano de teste
 
-[Ex.: Google Planilhas · Postman · DevTools do Chrome · Notion]
+[2 ou 3 linhas: o que você decidiu testar, o que ficou de fora e qual risco você considerou mais importante.]
 
-## Formação
+[Link da subpágina com o plano completo]
 
-- **Experiência QA**, LumeStack · [ano]
-- [Outros cursos ou formação]
+## Casos de teste
+
+[2 ou 3 linhas: quantos casos, quais funcionalidades cobrem e o que aconteceu na execução.]
+
+| Funcionalidade | Casos |
+|---|---|
+| [ex.: Carrinho] | [nº] |
+| [ex.: Cadastro e login] | [nº] |
+| [ex.: Frete] | [nº] |
+| [ex.: Cupom e checkout] | [nº] |
+
+[Link da planilha (Google Planilhas com "qualquer pessoa com o link pode ver") ou o arquivo arrastado para a página]
+
+## Testes de API
+
+[2 ou 3 linhas: o que é a API de frete, o que você testou e o que encontrou.]
+
+- [Print do **Test Results** ou do **Run collection** no Postman]
+- [Arquivo da sua coleção exportada (no Postman: três pontinhos da coleção → **Export**)]
+
+---
+
+**O que eu aprendi:** [3 a 5 linhas. O que foi mais difícil? O que você faria diferente? Isso mostra maturidade para quem contrata.]
+
+**Formação:** Experiência QA, LumeStack · [ano] · [outros cursos ou formação]
