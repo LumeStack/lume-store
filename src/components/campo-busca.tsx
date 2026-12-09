@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
-export function CampoBusca() {
+export function CampoBusca({ limite }: { limite: number | null }) {
   const router = useRouter();
   const params = useSearchParams();
   const [termo, setTermo] = useState(params.get("busca") ?? "");
@@ -26,6 +26,7 @@ export function CampoBusca() {
         value={termo}
         onChange={(e) => setTermo(e.target.value)}
         placeholder="Buscar produtos"
+        maxLength={limite ?? undefined}
         className="campo py-2"
       />
       <button type="submit" className="botao py-2">

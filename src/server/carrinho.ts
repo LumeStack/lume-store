@@ -1,4 +1,5 @@
 import "server-only";
+import { ajusteAtivo } from "@/config/ajustes";
 import { buscarProdutoPorId } from "@/lib/catalogo";
 import { validarCupom } from "@/lib/cupons";
 import type { ItemCarrinho } from "@/lib/totais";
@@ -30,8 +31,8 @@ function conferirQuantidade(produtoId: string, quantidade: unknown): { ok: true 
   if (typeof quantidade !== "number" || !Number.isInteger(quantidade)) {
     return { ok: false, erro: "Quantidade inválida", status: 400 };
   }
-  if (quantidade < 1) return { ok: false, erro: "A quantidade mínima é 1", status: 400 };
-  if (quantidade > produto.estoque) {
+  if (quantidade < 1 && !ajusteAtivo("a02")) return { ok: false, erro: "A quantidade mínima é 1", status: 400 };
+  if (quantidade > produto.estoque && !ajusteAtivo("a03")) {
     return { ok: false, erro: `Só temos ${produto.estoque} unidade(s) em estoque`, status: 400 };
   }
   return { ok: true };
@@ -68,7 +69,9 @@ export async function removerItem(usuarioId: string, produtoId: string): Promise
 export async function aplicarCupom(usuarioId: string, codigo: unknown): Promise<Resultado> {
   const carrinho = await lerCarrinho(usuarioId);
   if (!carrinho.itens.length) return { ok: false, erro: "Seu carrinho está vazio", status: 400 };
-  const resultado = validarCupom(typeof codigo === "string" ? codigo : "");
+  const resultado = validarCupom(typeof codigo === "string" ? codigo : "", new Date(), {
+    conferirValidade: !ajusteAtivo("a04"),
+  });
   if (!resultado.ok) return { ok: false, erro: resultado.erro, status: 400 };
   carrinho.cupom = resultado.cupom.codigo;
   return salvar(usuarioId, carrinho);

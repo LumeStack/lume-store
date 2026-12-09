@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { chamarApi } from "@/lib/api-cliente";
 
-type Props = { produtoId: string; estoque: number; logado: boolean; voltar: string };
+type Props = { produtoId: string; minimo: number | null; maximo: number | null; logado: boolean; voltar: string };
 
-export function AdicionarAoCarrinho({ produtoId, estoque, logado, voltar }: Props) {
+export function AdicionarAoCarrinho({ produtoId, minimo, maximo, logado, voltar }: Props) {
   const router = useRouter();
   const [quantidade, setQuantidade] = useState("1");
   const [enviando, setEnviando] = useState(false);
@@ -48,8 +48,8 @@ export function AdicionarAoCarrinho({ produtoId, estoque, logado, voltar }: Prop
             id="quantidade"
             type="number"
             inputMode="numeric"
-            min={1}
-            max={estoque}
+            min={minimo ?? undefined}
+            max={maximo ?? undefined}
             value={quantidade}
             onChange={(e) => setQuantidade(e.target.value)}
             className="campo"

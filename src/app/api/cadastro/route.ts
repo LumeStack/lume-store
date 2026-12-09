@@ -1,3 +1,4 @@
+import { ajusteAtivo } from "@/config/ajustes";
 import { validarCadastro } from "@/lib/validacao";
 import { erro, lerCorpo, responder } from "@/server/http";
 import { dentroDoLimite } from "@/server/limite";
@@ -11,7 +12,7 @@ export async function POST(request: Request) {
   const email = typeof corpo?.email === "string" ? corpo.email : "";
   const senha = typeof corpo?.senha === "string" ? corpo.senha : "";
 
-  const problema = validarCadastro(nome, email, senha);
+  const problema = validarCadastro(nome, email, senha, !ajusteAtivo("a06"));
   if (problema) return erro(problema, 400);
 
   const usuario = await criarUsuario(nome, email, senha);

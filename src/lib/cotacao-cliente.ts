@@ -7,10 +7,16 @@ export type ResultadoCotacao = { ok: true; cotacao: Cotacao } | { ok: false; err
 
 const CHAVE_CEP = "lume-cep";
 
-export async function pedirCotacao(cepDigitado: string, pesoGramas: number): Promise<ResultadoCotacao> {
+/** Valor de referência usado quando a cotação não sai e a tela pode mostrar uma estimativa. */
+const ESTIMATIVA: Omit<Cotacao, "cep"> = { valorCentavos: 3500, prazoDiasUteis: 8, transportadora: "Lume Envios" };
+
+export async function pedirCotacao(cepDigitado: string, pesoGramas: number, estimar = false): Promise<ResultadoCotacao> {
   const cep = cepDigitado.trim().replace("-", "");
   const resposta = await chamarApi<CotacaoFrete>("/api/frete", "POST", { cep, pesoGramas });
-  if (!resposta.ok) return { ok: false, erro: resposta.erro };
+  if (!resposta.ok) {
+    if (estimar && resposta.status === 400 && /[a-z]/i.test(cep)) return { ok: true, cotacao: { ...ESTIMATIVA, cep } };
+    return { ok: false, erro: resposta.erro };
+  }
   const { valor, prazoDiasUteis, transportadora } = resposta.dados;
   return { ok: true, cotacao: { valorCentavos: Math.round(valor * 100), prazoDiasUteis, transportadora, cep: resposta.dados.cep } };
 }

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { opcoesTela } from "@/config/ajustes";
 import { lerCarrinho } from "@/server/carrinho";
 import { usuarioLogado } from "@/server/sessao";
 import { BotaoSair } from "./botao-sair";
 import { CampoBusca } from "./campo-busca";
 
 export async function Cabecalho() {
+  const opcoes = opcoesTela();
   const usuario = await usuarioLogado();
   const carrinho = usuario ? await lerCarrinho(usuario.id) : null;
   const quantidade = carrinho?.itens.reduce((soma, i) => soma + i.quantidade, 0) ?? 0;
@@ -26,7 +28,7 @@ export async function Cabecalho() {
               <Link href="/meus-pedidos" className="hover:text-marca-700">
                 Meus pedidos
               </Link>
-              <BotaoSair />
+              <BotaoSair manterCopiaLocal={opcoes.guardarCarrinhoNoNavegador} />
             </>
           ) : (
             <>
@@ -54,7 +56,7 @@ export async function Cabecalho() {
         </nav>
 
         <Suspense fallback={<div className="h-10 w-full sm:order-2 sm:max-w-md sm:flex-1" />}>
-          <CampoBusca />
+          <CampoBusca limite={opcoes.limiteBusca} />
         </Suspense>
       </div>
     </header>

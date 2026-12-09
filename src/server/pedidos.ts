@@ -1,4 +1,5 @@
 import "server-only";
+import { regrasCep } from "@/config/ajustes";
 import { cepValido, calcularFreteCentavos, limparCep } from "@/lib/frete";
 import { calcularTotais } from "@/lib/totais";
 import { armazenamento } from "./armazenamento";
@@ -50,7 +51,7 @@ function validarEndereco(bruto: DadosCheckout["endereco"]): Endereco | string {
     cidade: texto(bruto?.cidade),
     uf: texto(bruto?.uf).toUpperCase(),
   };
-  if (!cepValido(e.cep)) return "CEP inválido";
+  if (!cepValido(e.cep, regrasCep())) return "CEP inválido";
   if (!e.rua || !e.numero || !e.bairro || !e.cidade) return "Preencha o endereço completo";
   if (!/^[A-Z]{2}$/.test(e.uf)) return "Informe a UF com 2 letras";
   return e;

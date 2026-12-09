@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ImagemProduto } from "@/components/imagem-produto";
+import { opcoesTela } from "@/config/ajustes";
 import { buscarProdutoPorSlug, NOMES_CATEGORIA } from "@/lib/catalogo";
 import { formatarReais } from "@/lib/dinheiro";
 import { usuarioLogado } from "@/server/sessao";
@@ -16,6 +17,7 @@ export default async function PaginaProduto(props: PageProps<"/produto/[slug]">)
   const produto = buscarProdutoPorSlug((await props.params).slug);
   if (!produto) notFound();
   const usuario = await usuarioLogado();
+  const opcoes = opcoesTela();
 
   return (
     <div>
@@ -37,7 +39,8 @@ export default async function PaginaProduto(props: PageProps<"/produto/[slug]">)
           <div className="mt-6">
             <AdicionarAoCarrinho
               produtoId={produto.id}
-              estoque={produto.estoque}
+              minimo={opcoes.quantidadeMinima}
+              maximo={opcoes.limitarAoEstoque ? produto.estoque : null}
               logado={!!usuario}
               voltar={`/produto/${produto.slug}`}
             />

@@ -3,14 +3,16 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { chamarApi } from "@/lib/api-cliente";
+import { esquecerCarrinho } from "@/lib/carrinho-local";
 
-export function BotaoSair() {
+export function BotaoSair({ manterCopiaLocal }: { manterCopiaLocal: boolean }) {
   const router = useRouter();
   const [saindo, setSaindo] = useState(false);
 
   async function sair() {
     setSaindo(true);
     await chamarApi("/api/logout", "POST");
+    if (!manterCopiaLocal) esquecerCarrinho();
     router.push("/");
     router.refresh();
   }

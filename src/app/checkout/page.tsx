@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { opcoesTela } from "@/config/ajustes";
 import { lerCarrinho } from "@/server/carrinho";
 import { carrinhoComTotais } from "@/server/http";
 import { usuarioLogado } from "@/server/sessao";
@@ -12,5 +13,5 @@ export default async function PaginaCheckout() {
   if (!usuario) redirect("/entrar?voltar=/checkout");
   const carrinho = carrinhoComTotais(await lerCarrinho(usuario.id));
   if (carrinho.itens.length === 0) redirect("/carrinho");
-  return <CheckoutCliente carrinho={carrinho} />;
+  return <CheckoutCliente carrinho={carrinho} opcoes={opcoesTela()} />;
 }

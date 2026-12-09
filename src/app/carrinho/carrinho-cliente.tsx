@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { ResumoValores } from "@/components/resumo-valores";
+import type { OpcoesTela } from "@/config/ajustes";
+import { guardarCarrinho } from "@/lib/carrinho-local";
 import { chamarApi } from "@/lib/api-cliente";
 import { cepLembrado, lembrarCep, pedirCotacao, type Cotacao } from "@/lib/cotacao-cliente";
 import { descricaoCupom, type Cupom } from "@/lib/cupons";
@@ -12,9 +14,13 @@ import type { CarrinhoResposta } from "@/server/http";
 
 type Mensagem = { tipo: "ok" | "erro"; texto: string } | null;
 
-export function CarrinhoCliente({ inicial }: { inicial: CarrinhoResposta }) {
+export function CarrinhoCliente({ inicial, opcoes }: { inicial: CarrinhoResposta; opcoes: OpcoesTela }) {
   const router = useRouter();
   const [carrinho, setCarrinho] = useState(inicial);
+
+  useEffect(() => {
+    if (opcoes.guardarCarrinhoNoNavegador) guardarCarrinho(carrinho);
+  }, [carrinho, opcoes.guardarCarrinhoNoNavegador]);
   const [avisoItens, setAvisoItens] = useState<Mensagem>(null);
   const [ocupado, setOcupado] = useState(false);
 
@@ -64,7 +70,7 @@ export function CarrinhoCliente({ inicial }: { inicial: CarrinhoResposta }) {
     evento.preventDefault();
     setAvisoFrete(null);
     setOcupado(true);
-    const resultado = await pedirCotacao(cep, carrinho.pesoGramas);
+    const resultado = await pedirCotacao(cep, carrinho.pesoGramas, opcoes.estimarFrete);
     setOcupado(false);
     if (!resultado.ok) {
       setCotacao(null);
@@ -122,7 +128,8 @@ export function CarrinhoCliente({ inicial }: { inicial: CarrinhoResposta }) {
               <ControleQuantidade
                 nome={item.nome}
                 quantidade={item.quantidade}
-                estoque={item.estoque}
+                minimo={opcoes.quantidadeMinima}
+                maximo={opcoes.limitarAoEstoque ? item.estoque : null}
                 desabilitado={ocupado}
                 aoMudar={(q) => mudarQuantidade(item.produtoId, q)}
               />
@@ -239,12 +246,13 @@ export function CarrinhoCliente({ inicial }: { inicial: CarrinhoResposta }) {
 type ControleProps = {
   nome: string;
   quantidade: number;
-  estoque: number;
+  minimo: number | null;
+  maximo: number | null;
   desabilitado: boolean;
   aoMudar: (quantidade: number) => Promise<boolean>;
 };
 
-function ControleQuantidade({ nome, quantidade, estoque, desabilitado, aoMudar }: ControleProps) {
+function ControleQuantidade({ nome, quantidade, minimo, maximo, desabilitado, aoMudar }: ControleProps) {
   const [texto, setTexto] = useState(String(quantidade));
   const [anterior, setAnterior] = useState(quantidade);
   if (anterior !== quantidade) {
@@ -268,7 +276,7 @@ function ControleQuantidade({ nome, quantidade, estoque, desabilitado, aoMudar }
         type="button"
         className="botao-secundario h-10 w-10 px-0"
         onClick={() => aoMudar(quantidade - 1)}
-        disabled={desabilitado || quantidade <= 1}
+        disabled={desabilitado || (minimo !== null && quantidade <= minimo)}
         aria-label="Diminuir quantidade"
       >
         −
@@ -276,8 +284,8 @@ function ControleQuantidade({ nome, quantidade, estoque, desabilitado, aoMudar }
       <input
         type="number"
         inputMode="numeric"
-        min={1}
-        max={estoque}
+        min={minimo ?? undefined}
+        max={maximo ?? undefined}
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
         onBlur={confirmar}
@@ -291,7 +299,7 @@ function ControleQuantidade({ nome, quantidade, estoque, desabilitado, aoMudar }
         type="button"
         className="botao-secundario h-10 w-10 px-0"
         onClick={() => aoMudar(quantidade + 1)}
-        disabled={desabilitado || quantidade >= estoque}
+        disabled={desabilitado || (maximo !== null && quantidade >= maximo)}
         aria-label="Aumentar quantidade"
       >
         +

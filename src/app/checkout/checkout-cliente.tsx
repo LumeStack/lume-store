@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { ResumoValores } from "@/components/resumo-valores";
+import type { OpcoesTela } from "@/config/ajustes";
 import { chamarApi } from "@/lib/api-cliente";
 import { cepLembrado, pedirCotacao, type Cotacao } from "@/lib/cotacao-cliente";
 import { formatarReais } from "@/lib/dinheiro";
@@ -12,7 +13,7 @@ import type { Pedido } from "@/server/pedidos";
 
 const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
 
-export function CheckoutCliente({ carrinho }: { carrinho: CarrinhoResposta }) {
+export function CheckoutCliente({ carrinho, opcoes }: { carrinho: CarrinhoResposta; opcoes: OpcoesTela }) {
   const router = useRouter();
   const [cep, setCep] = useState("");
   const [cotacao, setCotacao] = useState<Cotacao | null>(null);
@@ -27,7 +28,7 @@ export function CheckoutCliente({ carrinho }: { carrinho: CarrinhoResposta }) {
       setCotacao(null);
       return;
     }
-    const resultado = await pedirCotacao(valor, carrinho.pesoGramas);
+    const resultado = await pedirCotacao(valor, carrinho.pesoGramas, opcoes.estimarFrete);
     if (resultado.ok) setCotacao(resultado.cotacao);
     else {
       setCotacao(null);
@@ -80,7 +81,8 @@ export function CheckoutCliente({ carrinho }: { carrinho: CarrinhoResposta }) {
   }
 
   const freteCentavos = cotacao ? (carrinho.cupom?.tipo === "frete" ? 0 : cotacao.valorCentavos) : null;
-  const totalCentavos = carrinho.subtotalCentavos - carrinho.descontoCentavos + (freteCentavos ?? 0);
+  const descontoNoTotal = opcoes.totalComDesconto ? carrinho.descontoCentavos : 0;
+  const totalCentavos = carrinho.subtotalCentavos - descontoNoTotal + (freteCentavos ?? 0);
 
   return (
     <form onSubmit={confirmar} noValidate>

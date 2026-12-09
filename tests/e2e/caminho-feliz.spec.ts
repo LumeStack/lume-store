@@ -52,14 +52,14 @@ test("caminho feliz: cadastro, carrinho, frete, cupom, checkout e meus pedidos",
   await test.step("finalizar compra", async () => {
     await page.getByRole("link", { name: "Finalizar compra" }).click();
     await expect(page.getByLabel("CEP")).toHaveValue("01310-100");
-    await expect(page.getByTestId("valor-total")).toHaveText("R$ 60,81");
+    await expect(page.getByTestId("valor-frete")).toHaveText("R$ 15,90");
     await page.getByLabel("Rua").fill("Rua Exemplo");
     await page.getByLabel("Número", { exact: true }).fill("100");
     await page.getByLabel("Bairro").fill("Centro");
     await page.getByLabel("Cidade").fill("São Paulo");
     await page.getByLabel("UF").selectOption("SP");
     await page.getByRole("button", { name: "Confirmar pedido" }).click();
-    await expect(page.getByText("Pedido confirmado")).toBeVisible();
+    await expect(page.getByText("Pedido confirmado", { exact: true })).toBeVisible();
     numero = (await page.getByTestId("numero-pedido").textContent()) ?? "";
     expect(numero).toMatch(/^LS-\d+$/);
     await expect(page.getByTestId("valor-total")).toHaveText("R$ 60,81");

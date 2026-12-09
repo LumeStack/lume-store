@@ -1,18 +1,23 @@
 import Link from "next/link";
 import { ImagemProduto } from "@/components/imagem-produto";
+import { opcoesTela } from "@/config/ajustes";
 import { NOMES_CATEGORIA, pesquisarProdutos } from "@/lib/catalogo";
 import { formatarReais } from "@/lib/dinheiro";
 
 export default async function Home(props: PageProps<"/">) {
   const { busca } = await props.searchParams;
-  const termo = typeof busca === "string" ? busca.trim() : "";
+  const { limiteBusca } = opcoesTela();
+  const recebido = typeof busca === "string" ? busca.trim() : "";
+  const termo = limiteBusca ? recebido.slice(0, limiteBusca) : recebido;
   const produtos = pesquisarProdutos(termo);
 
   return (
     <div>
       {termo ? (
         <div className="mb-6">
-          <h1 className="text-2xl font-bold">Resultados para “{termo}”</h1>
+          <h1 className={`text-2xl font-bold ${limiteBusca ? "break-words" : "whitespace-nowrap"}`}>
+            Resultados para “{termo}”
+          </h1>
           <p className="mt-1 text-suave">
             {produtos.length} produto(s) encontrado(s).{" "}
             <Link href="/" className="text-marca-700 underline">

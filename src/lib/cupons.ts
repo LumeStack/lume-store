@@ -27,11 +27,15 @@ export function cupomVencido(cupom: Cupom, agora = new Date()): boolean {
   return hojeEmBrasilia(agora) > cupom.validoAte;
 }
 
-export function validarCupom(codigo: string, agora = new Date()): ResultadoCupom {
+export function validarCupom(
+  codigo: string,
+  agora = new Date(),
+  { conferirValidade = true }: { conferirValidade?: boolean } = {},
+): ResultadoCupom {
   if (!codigo.trim()) return { ok: false, erro: "Digite um cupom" };
   const cupom = encontrarCupom(codigo);
   if (!cupom) return { ok: false, erro: "Cupom inválido" };
-  if (cupomVencido(cupom, agora)) return { ok: false, erro: "Cupom expirado" };
+  if (conferirValidade && cupomVencido(cupom, agora)) return { ok: false, erro: "Cupom expirado" };
   return { ok: true, cupom };
 }
 
