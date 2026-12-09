@@ -21,16 +21,16 @@ function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
 }
 
 const FAIXAS = [
-  ["0", "R$ 15,90", "3", "Lume Envios"],
-  ["1", "R$ 17,90", "3", "Lume Envios"],
-  ["2", "R$ 19,90", "4", "Lume Envios"],
-  ["3", "R$ 21,90", "5", "Lume Envios"],
-  ["4", "R$ 27,90", "7", "Lume Expresso"],
-  ["5", "R$ 29,90", "8", "Lume Expresso"],
-  ["6", "R$ 34,90", "10", "Lume Expresso"],
-  ["7", "R$ 24,90", "6", "Lume Expresso"],
-  ["8", "R$ 22,90", "5", "Lume Envios"],
-  ["9", "R$ 24,90", "6", "Lume Envios"],
+  ["0", "R$ 15,90", "3"],
+  ["1", "R$ 17,90", "3"],
+  ["2", "R$ 19,90", "4"],
+  ["3", "R$ 21,90", "5"],
+  ["4", "R$ 27,90", "7"],
+  ["5", "R$ 29,90", "8"],
+  ["6", "R$ 34,90", "10"],
+  ["7", "R$ 24,90", "6"],
+  ["8", "R$ 22,90", "5"],
+  ["9", "R$ 24,90", "6"],
 ];
 
 export default function ApiDocs() {
@@ -91,7 +91,7 @@ export default function ApiDocs() {
   "cep": "01310100",
   "valor": 15.9,
   "prazoDiasUteis": 3,
-  "transportadora": "Lume Envios"
+  "transportadora": "Lume Log"
 }`}</Codigo>
         <ul className="list-disc space-y-1 pl-5">
           <li>
@@ -101,7 +101,7 @@ export default function ApiDocs() {
             <code>prazoDiasUteis</code>: em quantos dias úteis chega.
           </li>
           <li>
-            <code>transportadora</code>: quem entrega (empresas fictícias).
+            <code>transportadora</code>: quem entrega. É sempre a “Lume Log”, uma transportadora fictícia.
           </li>
         </ul>
       </Secao>
@@ -158,22 +158,20 @@ export default function ApiDocs() {
           número do CEP define a faixa:
         </p>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[420px] text-left text-sm">
+          <table className="w-full min-w-[320px] text-left text-sm">
             <thead className="border-b border-linha text-suave">
               <tr>
                 <th className="py-2 pr-4 font-medium">CEP começa com</th>
                 <th className="py-2 pr-4 font-medium">Valor (até 500 g)</th>
-                <th className="py-2 pr-4 font-medium">Prazo (dias úteis)</th>
-                <th className="py-2 font-medium">Transportadora</th>
+                <th className="py-2 font-medium">Prazo (dias úteis)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-linha">
-              {FAIXAS.map(([digito, valor, prazo, transportadora]) => (
+              {FAIXAS.map(([digito, valor, prazo]) => (
                 <tr key={digito}>
                   <td className="py-2 pr-4">{digito}</td>
                   <td className="py-2 pr-4">{valor}</td>
-                  <td className="py-2 pr-4">{prazo}</td>
-                  <td className="py-2">{transportadora}</td>
+                  <td className="py-2">{prazo}</td>
                 </tr>
               ))}
             </tbody>

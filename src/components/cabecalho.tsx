@@ -20,6 +20,9 @@ export async function Cabecalho() {
         </Link>
 
         <nav aria-label="Conta" className="ml-auto flex items-center gap-3 text-sm sm:order-3">
+          <Link href="/promocoes" className="hover:text-marca-700">
+            Promoções
+          </Link>
           {usuario ? (
             <>
               <span className="hidden text-suave md:inline" data-testid="saudacao">

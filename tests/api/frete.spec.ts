@@ -8,7 +8,7 @@ test.describe("POST /api/frete", () => {
       cep: "01310100",
       valor: 15.9,
       prazoDiasUteis: 3,
-      transportadora: "Lume Envios",
+      transportadora: "Lume Log",
     });
   });
 
@@ -22,7 +22,7 @@ test.describe("POST /api/frete", () => {
     const corpo = { data: { cep: "40010000", pesoGramas: 1200 } };
     const [a, b] = await Promise.all([request.post("/api/frete", corpo), request.post("/api/frete", corpo)]);
     expect(await a.json()).toEqual(await b.json());
-    expect(await a.json()).toEqual({ cep: "40010000", valor: 31.9, prazoDiasUteis: 7, transportadora: "Lume Expresso" });
+    expect(await a.json()).toEqual({ cep: "40010000", valor: 31.9, prazoDiasUteis: 7, transportadora: "Lume Log" });
   });
 
   test("peso maior aumenta o valor", async ({ request }) => {

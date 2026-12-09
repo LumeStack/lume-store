@@ -9,16 +9,16 @@ type Faixa = { baseCentavos: number; prazo: number; transportadora: string };
 
 /** Uma faixa por primeiro dígito do CEP. Não é realista, é previsível. */
 const FAIXAS: Record<string, Faixa> = {
-  "0": { baseCentavos: 1590, prazo: 3, transportadora: "Lume Envios" },
-  "1": { baseCentavos: 1790, prazo: 3, transportadora: "Lume Envios" },
-  "2": { baseCentavos: 1990, prazo: 4, transportadora: "Lume Envios" },
-  "3": { baseCentavos: 2190, prazo: 5, transportadora: "Lume Envios" },
-  "4": { baseCentavos: 2790, prazo: 7, transportadora: "Lume Expresso" },
-  "5": { baseCentavos: 2990, prazo: 8, transportadora: "Lume Expresso" },
-  "6": { baseCentavos: 3490, prazo: 10, transportadora: "Lume Expresso" },
-  "7": { baseCentavos: 2490, prazo: 6, transportadora: "Lume Expresso" },
-  "8": { baseCentavos: 2290, prazo: 5, transportadora: "Lume Envios" },
-  "9": { baseCentavos: 2490, prazo: 6, transportadora: "Lume Envios" },
+  "0": { baseCentavos: 1590, prazo: 3, transportadora: "Lume Log" },
+  "1": { baseCentavos: 1790, prazo: 3, transportadora: "Lume Log" },
+  "2": { baseCentavos: 1990, prazo: 4, transportadora: "Lume Log" },
+  "3": { baseCentavos: 2190, prazo: 5, transportadora: "Lume Log" },
+  "4": { baseCentavos: 2790, prazo: 7, transportadora: "Lume Log" },
+  "5": { baseCentavos: 2990, prazo: 8, transportadora: "Lume Log" },
+  "6": { baseCentavos: 3490, prazo: 10, transportadora: "Lume Log" },
+  "7": { baseCentavos: 2490, prazo: 6, transportadora: "Lume Log" },
+  "8": { baseCentavos: 2290, prazo: 5, transportadora: "Lume Log" },
+  "9": { baseCentavos: 2490, prazo: 6, transportadora: "Lume Log" },
 };
 
 /** A cada 500 g acima dos primeiros 500 g, soma R$ 2,00. */

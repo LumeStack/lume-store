@@ -8,7 +8,7 @@ export type ResultadoCotacao = { ok: true; cotacao: Cotacao } | { ok: false; err
 const CHAVE_CEP = "lume-cep";
 
 /** Valor de referência usado quando a cotação não sai e a tela pode mostrar uma estimativa. */
-const ESTIMATIVA: Omit<Cotacao, "cep"> = { valorCentavos: 3500, prazoDiasUteis: 8, transportadora: "Lume Envios" };
+const ESTIMATIVA: Omit<Cotacao, "cep"> = { valorCentavos: 3500, prazoDiasUteis: 8, transportadora: "Lume Log" };
 
 export async function pedirCotacao(cepDigitado: string, pesoGramas: number, estimar = false): Promise<ResultadoCotacao> {
   const cep = cepDigitado.trim().replace("-", "");

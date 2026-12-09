@@ -2,7 +2,7 @@
 
 Loja online fictícia da LumeStack, feita para praticar testes de software. Não use dados reais.
 
-- Catálogo, busca, cadastro, login, carrinho, frete, cupom, checkout simulado e meus pedidos.
+- Catálogo, busca, cadastro, login, carrinho, frete, cupom, promoções, checkout simulado e meus pedidos.
 - API pública de frete: `POST /api/frete` (documentação em `/api-docs`).
 - Os dados de contas, carrinhos e pedidos são apagados toda semana. As contas de teste padrão voltam automaticamente.
 

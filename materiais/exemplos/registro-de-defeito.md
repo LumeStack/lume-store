@@ -22,7 +22,7 @@ Estar logada e ter 1 produto no carrinho.
 A loja mostra a mensagem "CEP inválido" e não calcula nenhum frete.
 
 **Resultado real:**
-A loja mostra "R$ 35,00 · entrega em 8 dias úteis (Lume Envios)" e soma R$ 35,00 ao total do carrinho.
+A loja mostra "R$ 35,00 · entrega em 8 dias úteis (Lume Log)" e soma R$ 35,00 ao total do carrinho.
 
 **Print:**
 _[print do quadro "Calcular frete" com abcdefgh digitado e o valor R$ 35,00 aparecendo]_
