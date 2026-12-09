@@ -1,0 +1,607 @@
+{
+  "info": {
+    "name": "Lume Store · API de frete",
+    "description": "Coleção da Experiência QA. Cada requisição já vem com verificações prontas (aba Tests / Scripts → Post-response).\n\nComo usar:\n1. Importe esta coleção e o arquivo de ambiente.\n2. Selecione o ambiente \"Lume Store\" no canto superior direito.\n3. Clique em uma requisição e em Send. Veja o resultado das verificações na aba \"Test Results\".\n\nDocumentação da API: https://lume-store-fawn.vercel.app/api-docs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Casos que devem funcionar",
+      "item": [
+        {
+          "name": "CEP válido sem hífen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Resposta é JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"Resposta tem cep, valor, prazoDiasUteis e transportadora\", function () {",
+                  "    const r = pm.response.json();",
+                  "    pm.expect(r.cep).to.be.a(\"string\").and.to.have.lengthOf(8);",
+                  "    pm.expect(r.valor).to.be.a(\"number\").and.to.be.above(0);",
+                  "    pm.expect(r.prazoDiasUteis).to.be.a(\"number\").and.to.be.above(0);",
+                  "    pm.expect(r.transportadora).to.be.a(\"string\").and.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Responde em menos de 2 segundos\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Valor é R$ 15,90 e prazo é 3 dias úteis\", function () {",
+                  "    const r = pm.response.json();",
+                  "    pm.expect(r.valor).to.eql(15.9);",
+                  "    pm.expect(r.prazoDiasUteis).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"01310100\",\n  \"pesoGramas\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "CEP de São Paulo, peso de 500 g."
+          }
+        },
+        {
+          "name": "CEP válido com hífen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Resposta tem cep, valor, prazoDiasUteis e transportadora\", function () {",
+                  "    const r = pm.response.json();",
+                  "    pm.expect(r.cep).to.be.a(\"string\").and.to.have.lengthOf(8);",
+                  "    pm.expect(r.valor).to.be.a(\"number\").and.to.be.above(0);",
+                  "    pm.expect(r.prazoDiasUteis).to.be.a(\"number\").and.to.be.above(0);",
+                  "    pm.expect(r.transportadora).to.be.a(\"string\").and.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"CEP volta sem hífen\", function () {",
+                  "    pm.expect(pm.response.json().cep).to.eql(\"01310100\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"01310-100\",\n  \"pesoGramas\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "O mesmo CEP, escrito com hífen. A API deve aceitar os dois formatos."
+          }
+        },
+        {
+          "name": "Peso maior aumenta o frete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Resposta tem cep, valor, prazoDiasUteis e transportadora\", function () {",
+                  "    const r = pm.response.json();",
+                  "    pm.expect(r.cep).to.be.a(\"string\").and.to.have.lengthOf(8);",
+                  "    pm.expect(r.valor).to.be.a(\"number\").and.to.be.above(0);",
+                  "    pm.expect(r.prazoDiasUteis).to.be.a(\"number\").and.to.be.above(0);",
+                  "    pm.expect(r.transportadora).to.be.a(\"string\").and.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Valor é maior que R$ 15,90\", function () {",
+                  "    pm.expect(pm.response.json().valor).to.be.above(15.9);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"01310100\",\n  \"pesoGramas\": 2000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "Mesmo CEP com 2 kg. O valor deve ser maior que o de 500 g."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Casos que devem ser recusados",
+      "item": [
+        {
+          "name": "CEP com letras",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Resposta é JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de erro é \\\"CEP inválido\\\"\", function () {",
+                  "    pm.expect(pm.response.json().erro).to.eql(\"CEP inválido\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"abcdefgh\",\n  \"pesoGramas\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "A API deve recusar CEP com letras."
+          }
+        },
+        {
+          "name": "CEP com 7 números",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de erro é \\\"CEP inválido\\\"\", function () {",
+                  "    pm.expect(pm.response.json().erro).to.eql(\"CEP inválido\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"0131010\",\n  \"pesoGramas\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "CEP curto demais."
+          }
+        },
+        {
+          "name": "CEP vazio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de erro é \\\"CEP inválido\\\"\", function () {",
+                  "    pm.expect(pm.response.json().erro).to.eql(\"CEP inválido\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"\",\n  \"pesoGramas\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "Campo cep vazio."
+          }
+        },
+        {
+          "name": "Sem peso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de erro é \\\"Peso obrigatório\\\"\", function () {",
+                  "    pm.expect(pm.response.json().erro).to.eql(\"Peso obrigatório\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"01310100\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "O campo pesoGramas não foi enviado."
+          }
+        },
+        {
+          "name": "Peso zero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de erro é \\\"Peso inválido\\\"\", function () {",
+                  "    pm.expect(pm.response.json().erro).to.eql(\"Peso inválido\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"01310100\",\n  \"pesoGramas\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "Peso precisa ser maior que zero."
+          }
+        },
+        {
+          "name": "Peso acima de 30 kg",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de erro é \\\"Peso inválido\\\"\", function () {",
+                  "    pm.expect(pm.response.json().erro).to.eql(\"Peso inválido\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"01310100\",\n  \"pesoGramas\": 30001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "O limite é 30000 gramas."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Seus testes",
+      "description": "Troque o valor do corpo pelo dado que você quer testar. As verificações já estão prontas.",
+      "item": [
+        {
+          "name": "Seu teste: um CEP que deveria ser recusado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de erro é \\\"CEP inválido\\\"\", function () {",
+                  "    pm.expect(pm.response.json().erro).to.eql(\"CEP inválido\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"COLOQUE_O_CEP_AQUI\",\n  \"pesoGramas\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "Leia a documentação (/api-docs) e escolha um CEP que a API deveria recusar. Troque COLOQUE_O_CEP_AQUI pelo seu CEP."
+          }
+        },
+        {
+          "name": "Seu teste: um CEP que deveria funcionar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status é 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Resposta tem cep, valor, prazoDiasUteis e transportadora\", function () {",
+                  "    const r = pm.response.json();",
+                  "    pm.expect(r.cep).to.be.a(\"string\").and.to.have.lengthOf(8);",
+                  "    pm.expect(r.valor).to.be.a(\"number\").and.to.be.above(0);",
+                  "    pm.expect(r.prazoDiasUteis).to.be.a(\"number\").and.to.be.above(0);",
+                  "    pm.expect(r.transportadora).to.be.a(\"string\").and.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cep\": \"COLOQUE_O_CEP_AQUI\",\n  \"pesoGramas\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/frete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "frete"
+              ]
+            },
+            "description": "Escolha um CEP de outra região (veja a tabela de faixas em /api-docs) e confira se o valor bate com a documentação."
+          }
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

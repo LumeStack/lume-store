@@ -1,0 +1,49 @@
+﻿"ID";"Funcionalidade";"Título do caso";"Pré-condição";"Passos";"Dados de teste";"Resultado esperado";"Resultado obtido";"Status";"Defeito nº";"Prioridade";"Observações"
+"CT-01";"Cadastro";"Criar conta com dados válidos";"Não estar logada";"1. Clicar em ""Criar conta""
+2. Preencher nome, e-mail e senha
+3. Clicar em ""Criar conta""";"Nome: Joana Teste
+E-mail: joana.teste1@exemplo.com
+Senha: teste123";"Conta criada, loja mostra a pessoa logada (botão ""Sair"" no topo)";"Conta criada e botão ""Sair"" apareceu";"Passou";"";"Alta";""
+"CT-02";"Login";"Entrar com a conta padrão";"Não estar logada";"1. Clicar em ""Entrar""
+2. Preencher e-mail e senha
+3. Clicar em ""Entrar""";"E-mail: ana@lumestore.test
+Senha: lume1234";"Login feito, botão ""Sair"" no topo";"Login feito";"Passou";"";"Alta";""
+"CT-03";"Login";"Entrar com senha errada";"Não estar logada";"1. Clicar em ""Entrar""
+2. Preencher e-mail certo e senha errada
+3. Clicar em ""Entrar""";"E-mail: ana@lumestore.test
+Senha: errada123";"Mensagem ""E-mail ou senha incorretos"" e continua deslogada";"Mensagem ""E-mail ou senha incorretos""";"Passou";"";"Alta";""
+"CT-04";"Busca";"Buscar produto que existe";"Estar na página inicial";"1. Digitar o termo no campo ""Buscar produtos""
+2. Clicar em ""Buscar""";"Termo: camiseta";"Lista mostra ""Camiseta Básica de Algodão""";"Camiseta apareceu na lista";"Passou";"";"Média";""
+"CT-05";"Busca";"Buscar produto que não existe";"Estar na página inicial";"1. Digitar o termo no campo ""Buscar produtos""
+2. Clicar em ""Buscar""";"Termo: geladeira";"Mensagem ""Nenhum produto encontrado. Tente outra palavra.""";"Mensagem apareceu";"Passou";"";"Baixa";""
+"CT-06";"Carrinho";"Adicionar produto ao carrinho";"Estar logada";"1. Abrir a página do produto
+2. Clicar em ""Adicionar ao carrinho""
+3. Abrir o carrinho";"Produto: Camiseta Básica de Algodão (R$ 49,90)";"Carrinho mostra a camiseta, quantidade 1, subtotal R$ 49,90";"Camiseta no carrinho, subtotal R$ 49,90";"Passou";"";"Alta";""
+"CT-07";"Carrinho";"Remover produto do carrinho";"Estar logada e ter 1 Camiseta Básica de Algodão no carrinho";"1. Abrir o carrinho
+2. Clicar em ""Remover"" na camiseta";"—";"Mensagem ""Seu carrinho está vazio""";"Carrinho ficou vazio";"Passou";"";"Média";""
+"CT-08";"Frete";"Calcular frete com CEP válido";"Estar logada e ter 1 Camiseta Básica de Algodão no carrinho";"1. Abrir o carrinho
+2. Digitar o CEP no campo ""Calcular frete""
+3. Clicar em ""Calcular frete""";"CEP: 01310-100";"Frete R$ 15,90, entrega em 3 dias úteis";"R$ 15,90 · 3 dias úteis";"Passou";"";"Alta";""
+"CT-09";"Frete";"Calcular frete com CEP com letras";"Estar logada e ter 1 Camiseta Básica de Algodão no carrinho";"1. Abrir o carrinho
+2. Digitar o CEP no campo ""Calcular frete""
+3. Clicar em ""Calcular frete""";"CEP: abcdefgh";"Mensagem ""CEP inválido"" e nenhum frete calculado";"Mostrou R$ 35,00 · 8 dias úteis e somou ao total";"Falhou";"1";"Alta";"Registro de defeito nº 1"
+"CT-10";"Frete";"Calcular frete com CEP de 7 números";"Estar logada e ter 1 Camiseta Básica de Algodão no carrinho";"1. Abrir o carrinho
+2. Digitar o CEP no campo ""Calcular frete""
+3. Clicar em ""Calcular frete""";"CEP: 0131010";"Mensagem ""CEP inválido""";"Mensagem ""CEP inválido""";"Passou";"";"Média";""
+"CT-11";"Cupom";"Aplicar cupom BEMVINDO10";"Estar logada e ter 1 Camiseta Básica de Algodão no carrinho";"1. Abrir o carrinho
+2. Digitar o cupom
+3. Clicar em ""Aplicar""";"Cupom: BEMVINDO10";"Mensagem ""Cupom aplicado."" e desconto de R$ 4,99 (10%)";"Cupom aplicado, desconto R$ 4,99";"Passou";"";"Alta";""
+"CT-12";"Cupom";"Aplicar cupom FRETEGRATIS";"Estar logada, com a camiseta no carrinho e frete calculado para 01310-100";"1. Digitar o cupom
+2. Clicar em ""Aplicar""";"Cupom: FRETEGRATIS";"Frete passa a R$ 0,00";"Frete R$ 0,00";"Passou";"";"Média";""
+"CT-13";"Cupom";"Aplicar cupom que não existe";"Estar logada e ter 1 Camiseta Básica de Algodão no carrinho";"1. Digitar o cupom
+2. Clicar em ""Aplicar""";"Cupom: DESCONTO50";"Mensagem ""Cupom inválido"" e nenhum desconto";"Mensagem ""Cupom inválido""";"Passou";"";"Média";""
+"CT-14";"Checkout";"Finalizar compra com Pix";"Estar logada e ter 1 Camiseta Básica de Algodão no carrinho, sem cupom";"1. Clicar em ""Finalizar compra""
+2. Preencher o endereço
+3. Escolher Pix
+4. Clicar em ""Confirmar pedido""";"CEP: 01310-100
+Rua Exemplo, 100, Centro, São Paulo, SP";"Tela ""Pedido confirmado"" com número LS-… e total R$ 65,80";"Pedido confirmado, total R$ 65,80";"Passou";"";"Alta";""
+"CT-15";"Checkout";"Confirmar pedido com endereço incompleto";"Estar logada e ter 1 Camiseta Básica de Algodão no carrinho";"1. Clicar em ""Finalizar compra""
+2. Preencher só o CEP
+3. Escolher Pix
+4. Clicar em ""Confirmar pedido""";"CEP: 01310-100 (rua, número, bairro e cidade vazios)";"Mensagem ""Preencha o endereço completo"" e pedido não é criado";"Mensagem apareceu";"Passou";"";"Média";""
+"CT-16";"Meus pedidos";"Ver pedido recém-feito";"Ter finalizado um pedido";"1. Clicar em ""Meus pedidos"" no topo";"—";"Pedido aparece com o mesmo número e total da confirmação";"Pedido apareceu com o mesmo número e total";"Passou";"";"Média";""
